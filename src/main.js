@@ -187,10 +187,6 @@ function createStatistic(label, value, detail) {
   return statistic;
 }
 
-function countEntries(matches) {
-  return new Set(matches.map((match) => match.entry.position)).size;
-}
-
 function renderStatistics(matched, now) {
   statistics.replaceChildren();
   statistics.hidden = matched.length === 0;
@@ -216,7 +212,7 @@ function renderStatistics(matched, now) {
     statistics.append(
       createStatistic(
         "Nog te horen",
-        String(countEntries(upcomingMatches)),
+        String(upcomingMatches.length),
         `Eerstvolgende: ${nextMatch.entry.title}, ${broadcastTimeFormat.format(broadcastTime(nextMatch.entry))}`,
       ),
     );
@@ -225,14 +221,14 @@ function renderStatistics(matched, now) {
   statistics.append(
     createStatistic(
       "Nieuw in de lijst dit jaar",
-      String(countEntries(matched.filter((match) => !match.entry.previous))),
+      String(matched.filter((match) => !match.entry.previous).length),
     ),
   );
 }
 
 function renderResult(playlist, result) {
   const now = new Date();
-  const { total, matched, uniqueEntries } = result;
+  const { total, matched } = result;
 
   playlistName.textContent = playlist.name;
   playlistOwner.textContent = playlist.owner ? `van ${playlist.owner}` : "";
@@ -243,15 +239,7 @@ function renderResult(playlist, result) {
   scoreCount.textContent = `${matched.length} van ${total}`;
   scoreText.textContent = `${total === 1 ? "nummer staat" : "nummers staan"} in de Top 2000 van ${TOP2000_YEAR}`;
   scoreBarFill.style.width = `${matchedShare * 100}%`;
-  const scoreNotes = [
-    `Dat is ${Math.round(matchedShare * 100)}% van ${playlist.truncated ? "de nummers die ik heb bekeken" : "je playlist"}.`,
-  ];
-  if (uniqueEntries !== matched.length) {
-    scoreNotes.push(
-      `Sommige nummers staan vaker in je playlist, samen zijn het ${pluralize(uniqueEntries, "plek", "plekken")} in de lijst.`,
-    );
-  }
-  scoreNote.textContent = scoreNotes.join(" ");
+  scoreNote.textContent = `Dat is ${Math.round(matchedShare * 100)}% van ${playlist.truncated ? "de nummers die ik heb bekeken" : "je playlist"}.`;
 
   truncatedNotice.hidden = !playlist.truncated;
   truncatedNotice.textContent = `Ik heb alleen de eerste ${total} nummers bekeken. ${

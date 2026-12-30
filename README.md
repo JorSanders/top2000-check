@@ -47,7 +47,7 @@ The last line sends the Spotify keys. The storage for the cache is in `wrangler.
 
 ## The matching
 
-Spotify and NPO write the same song differently: "Heroes - 2017 Remaster" against "Heroes (Albumversie)", or two artists against "Avicii ft. Aloe Blacc". So `src/match.js` compares cleaned up titles and artists instead of IDs. A cover by somebody else does not count. When a song is listed twice, like Somebody To Love by Queen and the live one with George Michael, the line-up decides. A title that is close but not equal shows as "waarschijnlijk dit nummer".
+Spotify and NPO write the same song differently: "Heroes - 2017 Remaster" against "Heroes (Albumversie)", or two artists against "Avicii ft. Aloe Blacc". So `src/match.js` compares cleaned up titles and artists instead of IDs. A cover by somebody else does not count. When a song is listed twice, like Somebody To Love by Queen and the live one with George Michael, the line-up decides. Two versions of the same song count once. A title that is close but not equal shows as "waarschijnlijk dit nummer".
 
 NPO's own playlist matches 1988 of its 2000 songs, all at the right position. The other 12 are mostly covers and typos in that playlist. It is the only big check I have, so odd titles will still slip through. The tests run against the real list:
 

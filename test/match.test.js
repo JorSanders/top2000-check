@@ -129,8 +129,7 @@ test("checkPlaylist summarises and sorts by position", () => {
   assert.equal(result.total, 4);
   assert.deepEqual(
     result.matched.map((match) => match.entry.position),
-    [1, 1, 51],
+    [1, 51],
   );
-  assert.equal(result.uniqueEntries, 2);
   assert.equal(result.unmatched.length, 1);
 });

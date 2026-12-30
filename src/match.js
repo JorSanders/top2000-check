@@ -241,24 +241,26 @@ export function matchTrack(track, index) {
 
 export function checkPlaylist(tracks, entries) {
   const index = buildIndex(entries);
-  const matched = [];
+  const matchByPosition = new Map();
   const unmatched = [];
   for (const track of tracks) {
     const match = matchTrack(track, index);
-    if (match) {
-      matched.push({ track, ...match });
-    } else {
+    if (!match) {
       unmatched.push(track);
+      continue;
+    }
+    const { position } = match.entry;
+    const earlierMatch = matchByPosition.get(position);
+    if (
+      !earlierMatch ||
+      (earlierMatch.confidence === "fuzzy" && match.confidence === "exact")
+    ) {
+      matchByPosition.set(position, { track, ...match });
     }
   }
-  matched.sort(
+  const matched = [...matchByPosition.values()].sort(
     (firstMatch, secondMatch) =>
       firstMatch.entry.position - secondMatch.entry.position,
   );
-  return {
-    total: tracks.length,
-    matched,
-    unmatched,
-    uniqueEntries: new Set(matched.map((match) => match.entry.position)).size,
-  };
+  return { total: tracks.length, matched, unmatched };
 }
