@@ -1,0 +1,11 @@
+{
+  "name": "top2000-check",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "SITE_ORIGIN": "https://2000.jor.dev" },
+  "kv_namespaces": [
+    { "binding": "PLAYLISTS", "id": "982907057d724d9699c3712435c34dea" },
+  ],
+}

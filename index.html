@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top 2000 checker</title>
+  <meta name="description" content="Test hoeveel nummers van de NPO Radio 2 Top 2000 er in jouw Spotify playlist staan, op welke plek, en wanneer ze te horen zijn.">
+  <link rel="canonical" href="https://2000.jor.dev/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://2000.jor.dev/">
+  <meta property="og:title" content="Top 2000 checker">
+  <meta property="og:description" content="Test hoeveel nummers van de NPO Radio 2 Top 2000 er in jouw Spotify playlist staan, op welke plek, en wanneer ze te horen zijn.">
+  <meta property="og:image" content="https://2000.jor.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Top 2000 checker: test hoeveel nummers van de Top 2000 er in jouw playlist staan, met het jor.dev woordmerk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Top 2000 checker">
+  <meta name="twitter:description" content="Test hoeveel nummers van de NPO Radio 2 Top 2000 er in jouw Spotify playlist staan, op welke plek, en wanneer ze te horen zijn.">
+  <meta name="twitter:image" content="https://2000.jor.dev/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./brand/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/fonts/SpaceMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./brand/tokens.css">
+  <link rel="stylesheet" href="./brand/base.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./brand/theme.js"></script>
+  <script type="module" src="./src/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Top 2000 checker",
+    "url": "https://2000.jor.dev/",
+    "description": "Test hoeveel nummers van de NPO Radio 2 Top 2000 er in jouw Spotify playlist staan, op welke plek, en wanneer ze te horen zijn.",
+    "inLanguage": "nl",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "image": "https://2000.jor.dev/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Person", "name": "Jor Sanders", "url": "https://jor.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+  <header class="site-header">
+    <a class="brand-link" href="https://jor.dev">
+      <img class="only-light" src="./brand/logo/wordmark.svg" alt="jor.dev" />
+      <img class="only-dark" src="./brand/logo/wordmark-on-dark.svg" alt="jor.dev" />
+    </a>
+    <div class="theme-picker" role="group" aria-label="Kleurenschema">
+      <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Licht</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Donker</button>
+    </div>
+  </header>
+  <main class="app" id="main">
+    <header class="intro">
+      <h1>Top 2000 checker</h1>
+      <p>Test hoeveel nummers van de top 2000 er in jouw playlist staan. Werkt alleen voor openbare playlists. In Spotify bij een playlist kan je de link ophalen via "share" <span class="arrow">-></span> "Copy link to playlist"</p>
+    </header>
+
+    <form class="playlist-form" id="playlist-form">
+      <label class="field">
+        <span>Link naar je Spotify playlist</span>
+        <input id="playlist-link" name="playlist" type="text" required autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…">
+      </label>
+      <button type="submit" class="button" id="check-button">Check</button>
+    </form>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="result" id="result" aria-labelledby="playlist-name" hidden>
+      <div class="playlist">
+        <img id="playlist-cover" alt="" width="64" height="64" hidden>
+        <div>
+          <h2 id="playlist-name"></h2>
+          <p class="muted" id="playlist-owner"></p>
+        </div>
+      </div>
+
+      <div class="score">
+        <p class="score-line"><strong id="score-count"></strong> <span id="score-text"></span></p>
+        <div class="score-bar" aria-hidden="true"><div id="score-bar-fill"></div></div>
+        <p class="muted" id="score-note"></p>
+      </div>
+
+      <p class="notice" id="truncated-notice" hidden></p>
+
+      <dl class="statistics" id="statistics"></dl>
+
+      <section id="matches-section" aria-labelledby="matches-heading">
+        <h3 id="matches-heading">In de lijst</h3>
+        <ol class="songs" id="matches"></ol>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Top 2000 checker laat zien hoeveel nummers uit een Spotify playlist in de Top 2000 staan, de lijst die NPO Radio 2 elk jaar in de laatste week van december draait. Ik vergelijk op titel en artiest, dus kijk even naar alles waar "waarschijnlijk" bij staat.</p>
+    <p>De lijst komt van <a href="https://www.nporadio2.nl/top2000">nporadio2.nl</a>. Je playlist wordt in je browser vergeleken. Lange playlists onthoud ik een uur, verder sla ik niets op.</p>
+    <p class="site-footer-tagline" lang="en">Provided free of charge, without tracking. For the love of the game.</p>
+    <p class="site-footer-meta">
+      <span>Gemaakt door <a href="https://jor.dev">Jor Sanders</a></span>
+      <a href="https://github.com/JorSanders/top2000-check">Broncode op GitHub</a>
+      <a href="https://github.com/JorSanders/top2000-check/issues">Probleem gevonden?</a>
+    </p>
+  </footer>
+</body>
+</html>

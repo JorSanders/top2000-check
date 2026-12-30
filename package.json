@@ -1,0 +1,12 @@
+{
+  "name": "top2000-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "top2000": "node scripts/build-top2000.js",
+    "deploy": "npx wrangler@4 deploy",
+    "test": "node --test"
+  }
+}
