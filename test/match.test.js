@@ -116,6 +116,20 @@ test("songs that NPO's own playlist showed as missed or misplaced", () => {
   );
 });
 
+test("another part is another song, unless NPO left the part out", () => {
+  assert.equal(
+    position("Love The Way You Lie (Part II) - Pt. 2", "Rihanna", "Eminem"),
+    null,
+  );
+  assert.equal(position("Love The Way You Lie", "Eminem", "Rihanna"), 1255);
+  assert.equal(position("Oxygène, Pt. 2", "Jean-Michel Jarre"), null);
+  assert.equal(
+    position("Another Brick in the Wall, Pt. 1", "Pink Floyd"),
+    null,
+  );
+  assert.equal(position("Oh Well (Pt. 2)", "Fleetwood Mac"), 1217);
+});
+
 test("checkPlaylist summarises and sorts by position", () => {
   const result = checkPlaylist(
     [

@@ -72,6 +72,39 @@ export function titleKeys(title) {
   return keys;
 }
 
+const PART_NUMBER =
+  /\b(?:parts?|pts?|deel)\b\.?\s*(\d+|iii|ii|iv|i|v|one|two|three)\b/i;
+
+const WRITTEN_NUMBERS = {
+  i: 1,
+  ii: 2,
+  iii: 3,
+  iv: 4,
+  v: 5,
+  one: 1,
+  two: 2,
+  three: 3,
+};
+
+// NPO leaves the part out of these titles, while Spotify has it.
+const PARTS_OF_LISTED_TITLES = {
+  "another brick in the wall": [2],
+  "oh well": [1, 2],
+};
+
+function partNumber(title) {
+  const match = title.match(PART_NUMBER);
+  if (!match) return null;
+  return WRITTEN_NUMBERS[match[1].toLowerCase()] ?? Number(match[1]);
+}
+
+function listedParts(title, keys) {
+  for (const key of keys) {
+    if (PARTS_OF_LISTED_TITLES[key]) return PARTS_OF_LISTED_TITLES[key];
+  }
+  return [partNumber(title) ?? 1];
+}
+
 const isLiveRecording = (title) => /\blive\b/i.test(title);
 
 const ARTIST_SEPARATORS =
@@ -90,9 +123,11 @@ const isSameArtist = (firstArtist, secondArtist) =>
 export function buildIndex(entries) {
   const itemsByTitleKey = new Map();
   const items = entries.map((entry) => {
+    const keys = titleKeys(entry.title);
     const item = {
       entry,
-      titleKeys: titleKeys(entry.title),
+      titleKeys: keys,
+      parts: listedParts(entry.title, keys),
       artist: artistKey(entry.artist),
       artistParts: entry.artist
         .split(ARTIST_SEPARATORS)
@@ -181,10 +216,17 @@ function titleSimilarity(firstKey, secondKey) {
   return 1 - editDistance(firstKey, secondKey) / longKey.length;
 }
 
+// "Love The Way You Lie (Part II)" is another song than the original.
+function isSamePart(item, track) {
+  const part = partNumber(track.title);
+  return part === null || item.parts.includes(part);
+}
+
 function findExactMatch(track, trackArtists, trackTitleKeys, index) {
   const scoreByItem = new Map();
   for (const key of trackTitleKeys) {
     for (const item of index.itemsByTitleKey.get(key) ?? []) {
+      if (!isSamePart(item, track)) continue;
       const score = artistScore(item, trackArtists);
       if (score > 0) scoreByItem.set(item, score);
     }
@@ -202,11 +244,12 @@ function findExactMatch(track, trackArtists, trackTitleKeys, index) {
   return bestItem;
 }
 
-function findFuzzyMatch(trackArtists, trackTitleKeys, index) {
+function findFuzzyMatch(track, trackArtists, trackTitleKeys, index) {
   let bestItem = null;
   let bestSimilarity = FUZZY_THRESHOLD;
   let bestArtistScore = 0;
   for (const item of index.items) {
+    if (!isSamePart(item, track)) continue;
     const score = artistScore(item, trackArtists);
     if (score === 0) continue;
     for (const trackKey of trackTitleKeys) {
@@ -233,7 +276,7 @@ export function matchTrack(track, index) {
   const exactItem = findExactMatch(track, trackArtists, trackTitleKeys, index);
   if (exactItem) return { entry: exactItem.entry, confidence: "exact" };
 
-  const fuzzyItem = findFuzzyMatch(trackArtists, trackTitleKeys, index);
+  const fuzzyItem = findFuzzyMatch(track, trackArtists, trackTitleKeys, index);
   if (fuzzyItem) return { entry: fuzzyItem.entry, confidence: "fuzzy" };
 
   return null;
